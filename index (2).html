@@ -1,0 +1,683 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dory & Nemo Digital Birthday Card</title>
+    <!-- Tailwind CSS for responsive layout & glassmorphism -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js for underwater music box birthday song & bubble pop sounds -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Fredoka', 'Inter', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            background: radial-gradient(circle at 50% 10%, #0ea5e9 0%, #0369a1 35%, #082f49 75%, #020617 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+        }
+
+        .script-font {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Sunbeams filtering through ocean surface */
+        .sunbeam {
+            position: fixed;
+            top: -20%;
+            width: 140px;
+            height: 140vh;
+            background: linear-gradient(180deg, rgba(186, 230, 253, 0.22) 0%, rgba(56, 189, 248, 0.04) 65%, transparent 100%);
+            transform: rotate(18deg);
+            pointer-events: none;
+            z-index: 1;
+            animation: swayBeam 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes swayBeam {
+            0% { transform: rotate(15deg) translateX(-20px); opacity: 0.5; }
+            100% { transform: rotate(22deg) translateX(30px); opacity: 0.85; }
+        }
+
+        /* Floating Bubbles */
+        .bubble {
+            position: fixed;
+            bottom: -50px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85), rgba(125, 211, 252, 0.25) 60%, rgba(255, 255, 255, 0.4));
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            z-index: 5;
+            animation: riseUp linear forwards;
+            transition: transform 0.15s ease;
+        }
+        .bubble:hover {
+            transform: scale(1.25);
+        }
+
+        @keyframes riseUp {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.85;
+            }
+            50% {
+                transform: translateY(-55vh) translateX(18px);
+            }
+            90% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(-115vh) translateX(-14px);
+                opacity: 0;
+            }
+        }
+
+        /* Swimming Fish Animations */
+        @keyframes swimBob {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        @keyframes swimBobReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(-2deg); }
+        }
+
+        @keyframes tailWag {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1) translateY(0); }
+            50% { transform: scale(1.18) translateY(-5px); }
+        }
+
+        .fish-dory {
+            animation: swimBob 3.6s ease-in-out infinite;
+        }
+        .fish-nemo {
+            animation: swimBobReverse 3.2s ease-in-out infinite;
+        }
+        .tail-fin {
+            transform-origin: center;
+            animation: tailWag 0.65s ease-in-out infinite;
+        }
+        .love-heart {
+            animation: heartPulse 1.8s ease-in-out infinite;
+        }
+
+        /* Card 3D Flip & Reveal */
+        .card-container {
+            perspective: 1400px;
+        }
+        .card-inner {
+            transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .card-inner.is-open {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Soft Neon Glows */
+        .neon-pink-soft {
+            color: #fff0f8;
+            text-shadow:
+                0 0 6px rgba(255, 102, 178, 0.85),
+                0 0 16px rgba(255, 0, 127, 0.65),
+                0 0 28px rgba(255, 0, 127, 0.4);
+        }
+        .neon-cyan-soft {
+            color: #e0f7ff;
+            text-shadow:
+                0 0 6px rgba(56, 189, 248, 0.85),
+                0 0 16px rgba(0, 210, 255, 0.6),
+                0 0 26px rgba(0, 180, 255, 0.35);
+        }
+
+        /* Seaweed Sway */
+        @keyframes kelpSway {
+            0%, 100% { transform: skewX(-4deg); }
+            50% { transform: skewX(5deg); }
+        }
+        .kelp {
+            transform-origin: bottom center;
+            animation: kelpSway 4.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 sm:p-6 relative selection:bg-pink-500 selection:text-white">
+
+    <!-- Ambient Ocean Sunbeams -->
+    <div class="sunbeam" style="left: 12%; animation-delay: 0s;"></div>
+    <div class="sunbeam" style="left: 45%; width: 200px; animation-delay: 2s;"></div>
+    <div class="sunbeam" style="left: 78%; width: 120px; animation-delay: 4s;"></div>
+
+    <!-- Bottom Coral & Seaweed Decoration -->
+    <div class="fixed bottom-0 left-0 right-0 pointer-events-none z-0 flex justify-between items-end opacity-65 px-2 sm:px-8">
+        <svg class="w-28 sm:w-44 h-36 sm:h-48 kelp" viewBox="0 0 120 180" fill="none">
+            <path d="M30 180 C15 140, 45 110, 25 70 C10 40, 35 15, 25 0 C45 20, 35 50, 50 80 C65 115, 35 145, 45 180 Z" fill="#0d9488"/>
+            <path d="M75 180 C90 135, 60 105, 80 65 C95 35, 70 15, 85 5 C65 25, 75 55, 60 85 C45 115, 70 145, 60 180 Z" fill="#059669"/>
+        </svg>
+        <svg class="w-32 sm:w-48 h-36 sm:h-48 kelp" style="animation-delay: 1.5s;" viewBox="0 0 140 180" fill="none">
+            <path d="M50 180 C35 130, 65 95, 45 55 C30 25, 55 10, 45 0 C65 20, 55 50, 70 85 C85 120, 55 150, 65 180 Z" fill="#0284c7"/>
+            <path d="M100 180 C115 140, 85 110, 105 70 C120 40, 95 20, 105 8 C85 28, 95 58, 80 90 C65 120, 90 150, 85 180 Z" fill="#0d9488"/>
+        </svg>
+    </div>
+
+    <!-- Top Sound & Interactive Bar -->
+    <div class="fixed top-4 left-4 right-4 z-30 flex flex-wrap items-center justify-between gap-2 max-w-3xl mx-auto">
+        <div class="bg-slate-950/65 backdrop-blur-md border border-sky-400/30 px-3.5 py-2 rounded-2xl flex items-center gap-2 shadow-lg">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+            <span class="text-xs sm:text-sm font-medium text-sky-100">Tap bubbles & open your card!</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button id="btn-music" class="flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-pink-500/30 border border-pink-300/40 transition active:scale-95">
+                <span id="music-icon">🎵</span>
+                <span id="music-text">Play Birthday Song</span>
+            </button>
+
+            <button id="btn-bubbles" class="px-3.5 py-2 rounded-2xl bg-sky-900/75 hover:bg-sky-800/85 backdrop-blur-md text-sky-200 text-xs sm:text-sm font-medium border border-sky-400/35 shadow-lg transition active:scale-95" title="Release extra ocean bubbles">
+                🫧 More Bubbles
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Interactive 3D Flip Birthday Card -->
+    <main class="w-full max-w-xl z-20 my-16 sm:my-20 card-container">
+        <div id="card-inner" class="card-inner relative w-full min-h-[540px] sm:min-h-[560px]">
+
+            <!-- FRONT OF THE CARD (COVER) -->
+            <div id="card-front" class="card-face absolute inset-0 w-full h-full rounded-3xl bg-slate-950/75 backdrop-blur-xl border-2 border-sky-400/40 shadow-[0_20px_60px_rgba(2,132,199,0.45)] p-6 sm:p-8 flex flex-col items-center justify-between text-center overflow-hidden">
+                
+                <!-- Decorative Inner Border -->
+                <div class="absolute inset-3 rounded-2xl border border-dashed border-sky-300/25 pointer-events-none"></div>
+
+                <!-- Top Badge -->
+                <div class="mt-1 px-4 py-1 rounded-full bg-sky-500/20 border border-sky-300/30 text-sky-200 text-xs sm:text-sm font-semibold tracking-wider uppercase">
+                    🐠 Special Ocean Delivery 🐠
+                </div>
+
+                <!-- Cute Dory & Nemo Couple Illustration (Custom SVG) -->
+                <div class="relative w-full max-w-sm h-48 sm:h-52 flex items-center justify-center my-2">
+                    <!-- Floating Glowing Heart Between Them -->
+                    <div class="absolute top-3 left-1/2 -translate-x-1/2 z-10 love-heart">
+                        <svg class="w-11 h-11 drop-shadow-[0_0_12px_rgba(255,0,127,0.9)]" viewBox="0 0 32 32">
+                            <path fill="#ff1a8c" d="M16 28.5C16 28.5 3 20.2 3 11.2C3 6.8 6.4 3.5 10.5 3.5C13.1 3.5 15.2 4.9 16 6.8C16.8 4.9 18.9 3.5 21.5 3.5C25.6 3.5 29 6.8 29 11.2C29 20.2 16 28.5 16 28.5Z"/>
+                            <ellipse cx="10.5" cy="9.5" rx="2.5" ry="1.4" transform="rotate(-30 10.5 9.5)" fill="#ff99cc" opacity="0.8"/>
+                        </svg>
+                    </div>
+
+                    <!-- DORY (Left, facing right towards Nemo) -->
+                    <svg class="w-40 sm:w-44 h-36 fish-dory -mr-3" viewBox="0 0 180 140">
+                        <!-- Yellow Tail Fin -->
+                        <g class="tail-fin">
+                            <path d="M38 70 L8 42 C14 60, 14 80, 8 98 Z" fill="#facc15" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M35 70 L14 52 L14 88 Z" fill="#fef08a" opacity="0.6"/>
+                        </g>
+                        <!-- Dorsal Top Fin -->
+                        <path d="M65 36 C82 14, 112 16, 125 38 Z" fill="#0284c7" stroke="#0f172a" stroke-width="2.5"/>
+                        <!-- Bottom Pectoral Fin -->
+                        <path d="M88 94 C78 115, 62 115, 68 92 Z" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+                        <!-- Dory Royal Blue Body -->
+                        <ellipse cx="98" cy="70" rx="62" ry="38" fill="#0284c7" stroke="#0f172a" stroke-width="2.5"/>
+                        <!-- Belly Highlight -->
+                        <path d="M52 82 C75 104, 125 104, 148 80 C125 94, 75 94, 52 82 Z" fill="#38bdf8" opacity="0.65"/>
+                        <!-- Dory Characteristic Black Palette Marking -->
+                        <path d="M46 64 C68 42, 115 42, 130 62 C115 54, 82 54, 68 68 C82 78, 108 78, 122 72 C105 88, 65 86, 46 64 Z" fill="#0f172a"/>
+                        <!-- Side Yellow Fin -->
+                        <path d="M92 72 C74 66, 68 84, 88 86 Z" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+                        <!-- Big Cute Eye -->
+                        <circle cx="134" cy="58" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                        <circle cx="136" cy="58" r="6.5" fill="#db2777"/>
+                        <circle cx="137" cy="58" r="3.5" fill="#0f172a"/>
+                        <circle cx="139" cy="55" r="2.2" fill="#ffffff"/>
+                        <!-- Rosy Cheek -->
+                        <ellipse cx="132" cy="73" rx="6" ry="3.5" fill="#fb7185" opacity="0.75"/>
+                        <!-- Happy Smile -->
+                        <path d="M144 74 Q151 80 156 73" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    </svg>
+
+                    <!-- NEMO (Right, facing left towards Dory) -->
+                    <svg class="w-36 sm:w-40 h-32 fish-nemo -ml-3 mt-4" viewBox="0 0 170 130">
+                        <!-- Orange Tail Fin -->
+                        <g class="tail-fin">
+                            <path d="M132 65 L160 40 C154 58, 154 72, 160 90 Z" fill="#f97316" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+                        </g>
+                        <!-- Dorsal Top Fin -->
+                        <path d="M55 34 C72 14, 98 16, 110 36 Z" fill="#f97316" stroke="#0f172a" stroke-width="2.5"/>
+                        <!-- Nemo's Cute Clownfish Body -->
+                        <ellipse cx="82" cy="65" rx="54" ry="34" fill="#f97316" stroke="#0f172a" stroke-width="2.5"/>
+                        <!-- White Stripe 1 (Head) -->
+                        <path d="M56 35 C50 55, 50 75, 56 95 C64 94, 68 92, 68 92 C62 74, 62 56, 68 37 C68 37, 63 35, 56 35 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+                        <!-- White Stripe 2 (Middle) -->
+                        <path d="M88 32 C82 54, 82 76, 88 98 C96 97, 101 95, 101 95 C95 75, 95 55, 101 34 C101 34, 95 32, 88 32 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+                        <!-- White Stripe 3 (Tail base) -->
+                        <path d="M118 44 C114 58, 114 72, 118 86 L124 83 C121 71, 121 59, 124 47 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                        <!-- Lucky Fin (Side Fin) -->
+                        <path d="M78 68 C94 62, 98 78, 80 80 Z" fill="#fb923c" stroke="#0f172a" stroke-width="2"/>
+                        <!-- Big Cute Eye -->
+                        <circle cx="44" cy="55" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                        <circle cx="42" cy="55" r="6" fill="#d97706"/>
+                        <circle cx="41" cy="55" r="3.2" fill="#0f172a"/>
+                        <circle cx="39" cy="52" r="2" fill="#ffffff"/>
+                        <!-- Rosy Cheek -->
+                        <ellipse cx="46" cy="69" rx="5.5" ry="3.2" fill="#fb7185" opacity="0.8"/>
+                        <!-- Sweet Smile -->
+                        <path d="M30 69 Q35 75 41 69" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
+
+                <!-- Card Front Title -->
+                <div class="space-y-2">
+                    <h1 class="script-font text-4xl sm:text-5xl font-bold neon-pink-soft">
+                        Happy Birthday!
+                    </h1>
+                    <p class="text-sky-100 text-base sm:text-lg font-medium">
+                        Sweet 19th My Love ♥ <span class="neon-cyan-soft font-semibold">Nurul Fazliyana</span>
+                    </p>
+                </div>
+
+                <!-- Open Card CTA Button -->
+                <button id="btn-open-card" class="mt-3 mb-1 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-bold text-sm sm:text-base shadow-[0_0_25px_rgba(56,189,248,0.65)] transition transform hover:scale-105 active:scale-95 flex items-center gap-2">
+                    <span>💌 Tap to Open Card</span>
+                </button>
+            </div>
+
+            <!-- INSIDE OF THE CARD (REVEALED MESSAGE) -->
+            <div id="card-back" class="card-face card-back absolute inset-0 w-full h-full rounded-3xl bg-slate-950/85 backdrop-blur-xl border-2 border-pink-400/45 shadow-[0_20px_60px_rgba(255,0,127,0.35)] p-5 sm:p-7 flex flex-col items-center justify-between text-center overflow-hidden">
+                
+                <!-- Decorative Inner Border -->
+                <div class="absolute inset-3 rounded-2xl border border-pink-300/25 pointer-events-none"></div>
+
+                <!-- Header -->
+                <div class="w-full flex items-center justify-between z-10">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-pink-300 bg-pink-500/15 px-3 py-1 rounded-full border border-pink-400/30">
+                        ✨ Chapter 19 ✨
+                    </span>
+                    <button id="btn-close-card" class="text-xs text-sky-300 hover:text-white underline px-2 py-1">
+                        ↺ Flip Cover
+                    </button>
+                </div>
+
+                <!-- Heartfelt Birthday Message -->
+                <div class="my-auto space-y-2.5 px-2 sm:px-4 z-10 overflow-y-auto max-h-[420px]">
+                    <h2 class="script-font text-2xl sm:text-4xl font-bold neon-pink-soft">
+                        To My Dear Love, Nurul Fazliyana
+                    </h2>
+
+                    <p class="text-pink-200 text-xs sm:text-sm font-medium italic">
+                        "A new chapter of your life has just begun... Happy 19th to my dear love, Nurul Fazliyana." ♥
+                    </p>
+
+                    <p class="text-slate-200 text-xs sm:text-sm leading-relaxed font-normal">
+                        We may be far apart in distance, <span class="text-pink-300 font-semibold">but you are always closest to my heart</span>. Just like <span class="text-sky-300 font-semibold">Dory</span> and <span class="text-orange-300 font-semibold">Nemo</span> swimming across the big blue ocean, I always think of you and worry about you, honey—because I truly care about you so much.
+                    </p>
+
+                    <p class="text-slate-200 text-xs sm:text-sm leading-relaxed font-normal">
+                        Selagi saya masih ada kat dunia ni, honey always ada someone untuk support honey, and <span class="text-cyan-300 font-semibold">I'll always be proud of you, honey sayangku</span>. Saya doakan honey sentiasa diberi yang terbaik in everything you do. No matter the waves, <em class="text-cyan-200">"just keep swimming"</em>—I'm always right here with you! 💙🧡
+                    </p>
+
+                    <div class="pt-1">
+                        <p class="script-font text-2xl sm:text-3xl neon-cyan-soft">
+                            Forever & Always Yours ♥
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toast-banner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+        <div class="bg-slate-900/95 border border-cyan-400/50 text-cyan-100 px-5 py-2.5 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2 backdrop-blur-md">
+            <span id="toast-emoji">✨</span>
+            <span id="toast-msg">Happy 19th Birthday!</span>
+        </div>
+    </div>
+
+    <script>
+        // --- AUDIO ENGINE WITH TONE.JS (ROMANTIC PIANO ARRANGEMENT) ---
+        let isMusicPlaying = false;
+        let pianoRightHand = null;
+        let pianoLeftHand = null;
+        let fxSynth = null;
+        let bubbleSynth = null;
+        let birthdayPart = null;
+
+        function initAudio() {
+            if (pianoRightHand || typeof Tone === 'undefined') return;
+
+            const reverb = new Tone.Reverb({ decay: 3.4, wet: 0.42 }).toDestination();
+
+            // Warm felt-piano right hand (melody)
+            pianoRightHand = new Tone.PolySynth(Tone.Synth, {
+                oscillator: {
+                    type: 'fatsine',
+                    count: 3,
+                    spread: 14
+                },
+                envelope: {
+                    attack: 0.018,
+                    decay: 0.65,
+                    sustain: 0.18,
+                    release: 1.6
+                },
+                volume: -5
+            }).connect(reverb);
+
+            // Soft romantic piano left hand (broken chord accompaniment)
+            pianoLeftHand = new Tone.PolySynth(Tone.Synth, {
+                oscillator: {
+                    type: 'triangle'
+                },
+                envelope: {
+                    attack: 0.03,
+                    decay: 0.8,
+                    sustain: 0.15,
+                    release: 1.8
+                },
+                volume: -12
+            }).connect(reverb);
+
+            // Realistic watery bubble pop synth (upward pitch-sweep sine wave)
+            bubbleSynth = new Tone.MembraneSynth({
+                pitchDecay: 0.065,
+                octaves: 3.2,
+                oscillator: { type: 'sine' },
+                envelope: {
+                    attack: 0.002,
+                    decay: 0.09,
+                    sustain: 0,
+                    release: 0.04
+                },
+                volume: -4
+            }).connect(reverb);
+
+            // Sparkle card-reveal chime synth
+            fxSynth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: 'triangle' },
+                envelope: {
+                    attack: 0.01,
+                    decay: 0.25,
+                    sustain: 0.02,
+                    release: 0.6
+                },
+                volume: -9
+            }).connect(reverb);
+
+            // Romantic Piano Waltz Arrangement of "Happy Birthday" in F Major
+            const events = [
+                // Pickup: Happy
+                { time: '0:2:0', hand: 'R', note: 'C5', dur: '8n', vel: 0.7 },
+                { time: '0:2:2', hand: 'R', note: 'C5', dur: '8n', vel: 0.75 },
+
+                // Bar 1: Birth-day to (F Major)
+                { time: '1:0:0', hand: 'R', note: 'D5', dur: '4n', vel: 0.85 },
+                { time: '1:0:0', hand: 'L', note: 'F3', dur: '2n.', vel: 0.55 },
+                { time: '1:0:2', hand: 'L', note: 'C4', dur: '2n', vel: 0.45 },
+                { time: '1:1:0', hand: 'R', note: 'C5', dur: '4n', vel: 0.8 },
+                { time: '1:1:0', hand: 'L', note: 'A4', dur: '4n', vel: 0.45 },
+                { time: '1:2:0', hand: 'R', note: 'F5', dur: '4n', vel: 0.9 },
+                { time: '1:2:0', hand: 'L', note: 'C4', dur: '4n', vel: 0.4 },
+
+                // Bar 2: you (C7)
+                { time: '2:0:0', hand: 'R', note: 'E5', dur: '2n', vel: 0.85 },
+                { time: '2:0:0', hand: 'L', note: 'C3', dur: '2n.', vel: 0.55 },
+                { time: '2:0:2', hand: 'L', note: 'G3', dur: '2n', vel: 0.45 },
+                { time: '2:1:0', hand: 'L', note: 'Bb3', dur: '2n', vel: 0.45 },
+                { time: '2:1:2', hand: 'L', note: 'E4', dur: '4n', vel: 0.4 },
+                { time: '2:2:0', hand: 'R', note: 'C5', dur: '8n', vel: 0.7 },
+                { time: '2:2:2', hand: 'R', note: 'C5', dur: '8n', vel: 0.75 },
+
+                // Bar 3: Birth-day to (C7)
+                { time: '3:0:0', hand: 'R', note: 'D5', dur: '4n', vel: 0.85 },
+                { time: '3:0:0', hand: 'L', note: 'C3', dur: '2n.', vel: 0.55 },
+                { time: '3:0:2', hand: 'L', note: 'Bb3', dur: '2n', vel: 0.45 },
+                { time: '3:1:0', hand: 'R', note: 'C5', dur: '4n', vel: 0.8 },
+                { time: '3:1:0', hand: 'L', note: 'E4', dur: '4n', vel: 0.45 },
+                { time: '3:2:0', hand: 'R', note: 'G5', dur: '4n', vel: 0.95 },
+                { time: '3:2:0', hand: 'L', note: 'Bb3', dur: '4n', vel: 0.4 },
+
+                // Bar 4: you (F Major)
+                { time: '4:0:0', hand: 'R', note: 'F5', dur: '2n', vel: 0.85 },
+                { time: '4:0:0', hand: 'L', note: 'F3', dur: '2n.', vel: 0.55 },
+                { time: '4:0:2', hand: 'L', note: 'C4', dur: '2n', vel: 0.45 },
+                { time: '4:1:0', hand: 'L', note: 'A4', dur: '2n', vel: 0.45 },
+                { time: '4:2:0', hand: 'R', note: 'C5', dur: '8n', vel: 0.75 },
+                { time: '4:2:2', hand: 'R', note: 'C5', dur: '8n', vel: 0.8 },
+
+                // Bar 5: Birth-day dear (F7 -> Bb)
+                { time: '5:0:0', hand: 'R', note: 'C6', dur: '4n', vel: 0.95 },
+                { time: '5:0:0', hand: 'L', note: 'F3', dur: '2n.', vel: 0.55 },
+                { time: '5:0:2', hand: 'L', note: 'Eb4', dur: '2n', vel: 0.45 },
+                { time: '5:1:0', hand: 'R', note: 'A5', dur: '4n', vel: 0.88 },
+                { time: '5:1:0', hand: 'L', note: 'A4', dur: '4n', vel: 0.45 },
+                { time: '5:2:0', hand: 'R', note: 'F5', dur: '4n', vel: 0.85 },
+                { time: '5:2:0', hand: 'L', note: 'C4', dur: '4n', vel: 0.42 },
+
+                // Bar 6: Faz-li-ya-na (Bb Major)
+                { time: '6:0:0', hand: 'R', note: 'E5', dur: '4n', vel: 0.85 },
+                { time: '6:0:0', hand: 'L', note: 'Bb2', dur: '2n.', vel: 0.55 },
+                { time: '6:0:2', hand: 'L', note: 'F3', dur: '2n', vel: 0.45 },
+                { time: '6:1:0', hand: 'R', note: 'D5', dur: '2n', vel: 0.82 },
+                { time: '6:1:0', hand: 'L', note: 'D4', dur: '2n', vel: 0.45 },
+                { time: '6:2:0', hand: 'R', note: 'Bb5', dur: '8n', vel: 0.85 },
+                { time: '6:2:2', hand: 'R', note: 'Bb5', dur: '8n', vel: 0.9 },
+
+                // Bar 7: Birth-day to (F/C -> C7)
+                { time: '7:0:0', hand: 'R', note: 'A5', dur: '4n', vel: 0.92 },
+                { time: '7:0:0', hand: 'L', note: 'C3', dur: '2n.', vel: 0.55 },
+                { time: '7:0:2', hand: 'L', note: 'A3', dur: '2n', vel: 0.45 },
+                { time: '7:1:0', hand: 'R', note: 'F5', dur: '4n', vel: 0.85 },
+                { time: '7:1:0', hand: 'L', note: 'F4', dur: '4n', vel: 0.45 },
+                { time: '7:2:0', hand: 'R', note: 'G5', dur: '4n', vel: 0.88 },
+                { time: '7:2:0', hand: 'L', note: 'E4', dur: '4n', vel: 0.42 },
+
+                // Bar 8: you! (F Major arpeggiated warm ending)
+                { time: '8:0:0', hand: 'R', note: 'F5', dur: '2n.', vel: 0.95 },
+                { time: '8:0:0', hand: 'L', note: 'F2', dur: '2n.', vel: 0.6 },
+                { time: '8:0:1', hand: 'L', note: 'C3', dur: '2n.', vel: 0.5 },
+                { time: '8:0:2', hand: 'L', note: 'A3', dur: '2n.', vel: 0.5 },
+                { time: '8:1:0', hand: 'L', note: 'C4', dur: '2n', vel: 0.5 }
+            ];
+
+            Tone.Transport.bpm.value = 88; // Gentle, expressive romantic piano waltz tempo
+            Tone.Transport.timeSignature = [3, 4];
+
+            birthdayPart = new Tone.Part((time, val) => {
+                if (val.hand === 'R' && pianoRightHand) {
+                    pianoRightHand.triggerAttackRelease(val.note, val.dur, time, val.vel);
+                } else if (val.hand === 'L' && pianoLeftHand) {
+                    pianoLeftHand.triggerAttackRelease(val.note, val.dur, time, val.vel);
+                }
+            }, events);
+
+            birthdayPart.loop = true;
+            birthdayPart.loopEnd = '9:0:0';
+        }
+
+        async function startAudioContext() {
+            if (typeof Tone === 'undefined') return;
+            initAudio();
+            if (Tone.context.state !== 'running') {
+                await Tone.start();
+            }
+        }
+
+        async function toggleMusic(forcePlay = false) {
+            await startAudioContext();
+            const icon = document.getElementById('music-icon');
+            const text = document.getElementById('music-text');
+
+            if (forcePlay && isMusicPlaying) return;
+
+            isMusicPlaying = forcePlay ? true : !isMusicPlaying;
+
+            if (isMusicPlaying) {
+                birthdayPart.start(0);
+                Tone.Transport.start();
+                icon.textContent = '🔊';
+                text.textContent = 'Pause Song';
+            } else {
+                Tone.Transport.pause();
+                icon.textContent = '🎵';
+                text.textContent = 'Play Birthday Song';
+            }
+        }
+
+        async function playBubblePopSound() {
+            await startAudioContext();
+            if (!bubbleSynth) return;
+            const now = Tone.now();
+            const baseNotes = ['C5', 'D5', 'E5', 'G5', 'A5'];
+            const note = baseNotes[Math.floor(Math.random() * baseNotes.length)];
+            // Trigger quick upward pitch sweep for an authentic watery "bloop/pop"
+            bubbleSynth.triggerAttackRelease(note, '32n', now);
+            bubbleSynth.frequency.setValueAtTime(Tone.Frequency(note).toFrequency() * 0.55, now);
+            bubbleSynth.frequency.exponentialRampToValueAtTime(Tone.Frequency(note).toFrequency() * 2.1, now + 0.065);
+        }
+
+        async function playBubbleBurstSound() {
+            await startAudioContext();
+            if (!bubbleSynth) return;
+            const now = Tone.now();
+            const burstNotes = ['A4', 'D5', 'F5', 'A5', 'C6'];
+            burstNotes.forEach((n, idx) => {
+                const startTime = now + idx * 0.055;
+                const baseFreq = Tone.Frequency(n).toFrequency();
+                bubbleSynth.triggerAttackRelease(n, '32n', startTime);
+                bubbleSynth.frequency.setValueAtTime(baseFreq * 0.5, startTime);
+                bubbleSynth.frequency.exponentialRampToValueAtTime(baseFreq * 2.2, startTime + 0.06);
+            });
+        }
+
+        async function playCardRevealChime() {
+            await startAudioContext();
+            if (!fxSynth) return;
+            const now = Tone.now();
+            ['C5', 'E5', 'G5', 'B5', 'C6'].forEach((note, i) => {
+                fxSynth.triggerAttackRelease(note, '16n', now + i * 0.07);
+            });
+        }
+
+        // --- INTERACTIVE BUBBLES GENERATOR ---
+        function spawnBubble(customX = null) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+
+            const size = Math.floor(Math.random() * 26) + 14; // 14px to 40px
+            const leftPos = customX !== null ? customX : Math.random() * 96;
+            const duration = (Math.random() * 5 + 5.5).toFixed(1); // 5.5s to 10.5s
+
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            bubble.style.left = `${leftPos}vw`;
+            bubble.style.animationDuration = `${duration}s`;
+
+            // Pop bubble on click or tap with sound!
+            const popHandler = (e) => {
+                e.stopPropagation();
+                playBubblePopSound();
+                bubble.style.transform = 'scale(1.6)';
+                bubble.style.opacity = '0';
+                setTimeout(() => bubble.remove(), 140);
+            };
+
+            bubble.addEventListener('click', popHandler);
+            bubble.addEventListener('touchstart', popHandler, { passive: true });
+
+            document.body.appendChild(bubble);
+
+            setTimeout(() => {
+                if (bubble.parentNode) bubble.remove();
+            }, parseFloat(duration) * 1000);
+        }
+
+        function releaseBubbleBurst(count = 14) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => spawnBubble(), i * 90);
+            }
+        }
+
+        // --- TOAST HELPER ---
+        let toastTimeout = null;
+        function showToast(emoji, message) {
+            const banner = document.getElementById('toast-banner');
+            document.getElementById('toast-emoji').textContent = emoji;
+            document.getElementById('toast-msg').textContent = message;
+
+            banner.classList.remove('opacity-0', 'translate-y-3');
+            banner.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.remove('opacity-100', 'translate-y-0');
+                banner.classList.add('opacity-0', 'translate-y-3');
+            }, 3200);
+        }
+
+        // --- CARD INTERACTIONS & INITIALIZATION ---
+        window.addEventListener('DOMContentLoaded', () => {
+            const cardInner = document.getElementById('card-inner');
+            const btnOpenCard = document.getElementById('btn-open-card');
+            const btnCloseCard = document.getElementById('btn-close-card');
+            const btnMusic = document.getElementById('btn-music');
+            const btnBubbles = document.getElementById('btn-bubbles');
+
+            // Continuous gentle ocean bubbles
+            setInterval(() => {
+                if (document.querySelectorAll('.bubble').length < 22) {
+                    spawnBubble();
+                }
+            }, 950);
+
+            // Initial welcome bubbles
+            releaseBubbleBurst(8);
+
+            // Open Card
+            btnOpenCard.addEventListener('click', async () => {
+                cardInner.classList.add('is-open');
+                await playCardRevealChime();
+                await toggleMusic(true); // Automatically starts the birthday music box song!
+                releaseBubbleBurst(16);
+                showToast('🐠', 'Happy 19th Birthday, Nurul Fazliyana!');
+            });
+
+            // Flip back to cover
+            btnCloseCard.addEventListener('click', async () => {
+                cardInner.classList.remove('is-open');
+                await playBubblePopSound();
+            });
+
+            // Toggle Birthday Song
+            btnMusic.addEventListener('click', async () => {
+                await toggleMusic();
+            });
+
+            // Release More Bubbles
+            btnBubbles.addEventListener('click', async () => {
+                await playBubbleBurstSound();
+                releaseBubbleBurst(15);
+            });
+        });
+    </script>
+</body>
+</html>
